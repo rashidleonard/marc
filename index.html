@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MB Card &amp; Craft Studio</title>
+<meta name="claude:search" content="German online shop website for MB Card & Craft Studio, which sells engraved gifts in wood, felt and slate. Visitors type an engraving and see it on a wooden bottle opener, build a suncatcher from motifs, filter 12 products, fill a basket and continue to the shop checkout. Red, white and beech wood look. Also: gift shop, storefront, product configurator, landing page.">
+<meta name="description" content="Gravierte Geschenke aus Holz, Filz und Schiefer: Flaschenöffner, Sonnenfänger, Schlüsselanhänger und Geldgeschenke, auf Wunsch mit Namen.">
+<style>
+/* Schriften liegen auf dem eigenen Server, kein Abruf bei Google */
+@font-face{font-family:"Red Hat Display";src:url(fonts/red-hat-display-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:"Red Hat Text";src:url(fonts/red-hat-text-latin-wght-normal.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Satisfy";src:url(fonts/satisfy-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Kalam";src:url(fonts/kalam-latin-700-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Patua One";src:url(fonts/patua-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+/* Marke: Rot und Gold aus dem Logo, Buche aus den Produkten. Bewusst eine feste Palette in hell und dunkel. */
+:root{color-scheme:light;--rot:#a50f1a;--rot2:#7d0912;--gold:#f0bd4a;--buche:#f1d3a6;--ink:#24130f;--leise:#6a5148;--linie:#e6d9cf;--weiss:#fff;--disp:"Red Hat Display","Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:124px}
+body{margin:0;background:var(--weiss);color:var(--ink);font:400 17px/1.55 "Red Hat Text","Segoe UI",sans-serif;overflow-x:clip}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+h1,h2,h3{font-family:var(--disp);line-height:1.06;margin:0;text-wrap:balance;letter-spacing:-.015em}h1{font-size:clamp(36px,5.4vw,66px);font-weight:900}h2{font-size:clamp(31px,4vw,48px);font-weight:900}h3{font-size:20px;font-weight:800;line-height:1.2;letter-spacing:0}
+p{margin:0;max-width:62ch}img{max-width:100%;height:auto;display:block}a{color:inherit}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1b6fd1;outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:10px;background:var(--rot);color:#fff;font-weight:700;text-decoration:none;text-align:center;transition:background .15s}.btn:hover{background:var(--rot2)}.btn.gold{background:var(--gold);color:var(--ink)}.btn.gold:hover{background:#ffd06a}
+label,legend{font-weight:700;font-size:15px;display:block;margin:0 0 6px;padding:0}fieldset{border:0;padding:0;margin:0}
+input[type=text],select{width:100%;min-height:50px;padding:8px 14px;border:1.5px solid #b59d90;border-radius:10px;background:#fff;color:var(--ink);font-size:17px}
+.err{color:#a50f1a;font-size:15px;font-weight:700;margin-top:6px}.err:empty{display:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:#f8ede9;padding:6px max(5vw,16px);border-bottom:1px solid var(--linie)}
+header .in{display:flex;align-items:center;gap:28px;min-height:96px}
+.marke{display:block;margin-right:auto;flex:none}.marke img{width:96px;height:96px}
+nav{display:flex;gap:26px}nav a{text-decoration:none;font-weight:500;padding:10px 0;border-bottom:2px solid transparent}nav a:hover{border-color:var(--rot)}
+#korbauf{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:700}#korbauf span{background:var(--gold);color:var(--ink);border-radius:20px;min-width:26px;padding:1px 7px;font-size:15px}
+@media(max-width:900px){nav{display:none}}@media(max-width:600px){header .in{min-height:80px}.marke img{width:80px;height:80px}}
+</style>
+<header><div class="in">
+  <a class="marke" href="#start"><img src="img/logo-original.png" alt="MB Card &amp; Craft Studio, zur Startseite" width="560" height="560"></a>
+  <nav aria-label="Hauptmenü"><a href="#produkte">Produkte</a><a href="#sonnenfaenger">Sonnenfänger gestalten</a><a href="#ablauf">So geht’s</a><a href="#fragen">Fragen</a></nav>
+  <button id="korbauf" type="button" aria-haspopup="dialog">Korb <span id="anz" aria-live="polite">0</span></button>
+</div></header>
+
+<main id="start">
+<style>
+.hero{background:var(--rot);color:#fff;padding:clamp(34px,4.4vw,60px) max(5vw,16px) clamp(34px,4vw,56px);overflow:hidden}
+.kopf{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px 56px;align-items:end}.kopf p{font-size:18px;padding-bottom:6px}
+.hero svg{display:block;width:104%;margin:clamp(14px,2.4vw,30px) 0 clamp(10px,1.6vw,22px) -2%;height:auto;overflow:visible}
+.hero form{display:grid;grid-template-columns:minmax(0,1.5fr) auto auto;gap:18px;align-items:end}.hero input{border-color:#fff}
+.seg{display:flex;gap:6px}.seg label{margin:0;position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}.seg span{display:flex;align-items:center;min-height:50px;padding:0 16px;border:1.5px solid #e9a7a0;border-radius:10px;font-size:20px;font-weight:400}.seg input:checked+span{background:#fff;color:var(--ink);border-color:#fff}.seg input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}
+.hero .err{color:#fff;grid-column:1/-1;margin:0}.klein{font-size:15px;margin-top:14px;max-width:80ch}
+@media(max-width:900px){.kopf{grid-template-columns:minmax(0,1fr)}.hero form{grid-template-columns:minmax(0,1fr) auto}.hero form .btn{grid-column:1/-1}}
+@media(max-width:600px){.hero svg{width:126%;margin-left:-22%}.hero form{grid-template-columns:minmax(0,1fr)}.seg label{flex:1}.seg span{justify-content:center;padding:0 6px;font-size:18px}}
+</style>
+<section class="hero" aria-labelledby="h-hero"><div class="in">
+  <div class="kopf"><h1 id="h-hero">Dein Name, in echtes Holz graviert</h1>
+  <p>Schreib los und sieh sofort, wie es auf dem Flaschenöffner wirkt. Ein Name, ein Datum oder der Spruch, den nur ihr zwei versteht.</p></div>
+  <svg viewBox="0 0 1330 380" role="img" aria-labelledby="svgt"><title id="svgt">Flaschenöffner aus Holz mit deiner Gravur</title>
+    <defs><filter id="schatten" x="-5%" y="-10%" width="110%" height="140%"><feDropShadow dx="10" dy="22" stdDeviation="14" flood-color="#3c0207" flood-opacity=".6"/></filter></defs>
+    <image href="img/opener.webp" width="1330" height="380" filter="url(#schatten)"/>
+    <g transform="rotate(.35 815 168)" text-anchor="middle"><text id="g2" x="815" y="170" fill="#ffe3b8" opacity=".55" dominant-baseline="central"></text><text id="g1" x="815" y="168" fill="#5a2f14" opacity=".92" dominant-baseline="central"></text></g>
+  </svg>
+  <form id="heroform" novalidate>
+    <div><label for="gravur">Deine Gravur</label><input type="text" id="gravur" maxlength="36" value="Ronja &amp; Marc" autocomplete="off"></div>
+    <fieldset><legend>Schriftstil</legend><div class="seg">
+      <label><input type="radio" name="stil" id="stil-1" value="Schreibschrift" checked><span style="font-family:Satisfy,cursive">Schreib</span></label>
+      <label><input type="radio" name="stil" id="stil-2" value="Handschrift"><span style="font-family:Kalam,cursive">Hand</span></label>
+      <label><input type="radio" name="stil" id="stil-3" value="Druckschrift"><span style="font-family:'Patua One',serif">Druck</span></label></div></fieldset>
+    <button class="btn gold">Für 6,90 € in den Korb</button>
+    <p class="err" id="herr" role="alert"></p>
+  </form>
+  <p class="klein">Die Vorschau zeigt den Eindruck. Maserung und Schrift fallen bei jedem Stück etwas anders aus.</p>
+</div></section>
+
+<style>
+.pk{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:22px 40px;margin-bottom:34px}
+.filter{display:flex;flex-wrap:wrap;gap:8px}.filter button{min-height:46px;padding:0 16px;border-radius:10px;border:1.5px solid #cdb8ab;background:#fff;font-weight:500}.filter button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+#liste{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 22px;grid-auto-flow:dense;list-style:none;margin:0;padding:0}
+#liste button{display:block;width:100%;padding:0;border:0;background:none;text-align:left}
+#liste .bild{height:270px;overflow:hidden;border-radius:12px;background:var(--buche)}#liste img{width:100%;height:100%;object-fit:cover;transition:transform .35s}#liste button:hover img{transform:scale(1.035)}
+#liste li.breit{grid-column:span 2}#liste .z{display:flex;justify-content:space-between;gap:14px;margin-top:14px;align-items:baseline}#liste .z b{font:800 19px var(--disp);color:var(--rot);white-space:nowrap;flex:none}#liste small{display:block;font-size:15px;color:var(--leise);margin-top:3px;line-height:1.4}
+@media(max-width:1020px){#liste{grid-template-columns:repeat(2,minmax(0,1fr))}#liste .bild{height:clamp(190px,36vw,330px)}#liste .breit .bild{height:46vw}}
+@media(max-width:520px){#liste{gap:28px 14px}#liste .bild{height:168px}#liste .breit .bild{height:230px}#liste .z{display:block}h3{font-size:17px}#liste .z b{display:block;margin-top:4px}}
+</style>
+<section class="band" id="produkte" aria-labelledby="h-p"><div class="in">
+  <div class="pk"><h2 id="h-p">Geschenke aus Holz,<br>Filz und Schiefer</h2><div class="filter" id="filter" role="group" aria-label="Produkte filtern"></div></div>
+  <ul id="liste"></ul>
+</div></section>
+
+<style>
+.sf{background:var(--buche)}.sfg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(26px,5vw,72px);align-items:start}
+.fensterbild{position:sticky;top:122px;border-radius:14px;overflow:hidden;background:url(img/licht-bg.jpg) center/cover;height:min(740px,calc(100vh - 146px));min-height:690px;display:flex;flex-direction:column;align-items:center;border:12px solid #fff}
+.fensterbild::before{content:"";position:absolute;top:0;bottom:100px;left:calc(50% - 2px);width:4px;background:linear-gradient(90deg,#c9ab7c,#f6e6c8)}.fensterbild>*{position:relative}.schnur{flex:1;min-height:14px;width:4px}.schnur.k{flex:none;height:9px;min-height:9px}
+.scheibe{flex:none;display:grid;place-items:center;border-radius:50%;background:url(img/holz.jpg) center/300px;box-shadow:3px 3px 0 #8a5528,0 8px 18px #2b180855}.s1{width:104px;height:104px}.s1 img{width:62px;height:62px}.s2{width:112px;height:112px;margin-top:0;padding:8px;text-align:center;font:700 26px/1 Kalam,cursive;color:#54290f}
+.perle{flex:none;width:30px;height:28px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff9,transparent 32%),radial-gradient(circle at 40% 35%,var(--c),color-mix(in srgb,var(--c) 55%,#000))}
+#sfmotiv{flex:none;width:248px;height:248px;object-fit:contain;margin:-16px 0}#sfkristall{flex:none;width:84px;margin-bottom:34px;filter:drop-shadow(0 0 22px #fff8)}
+.sf form{display:grid;gap:24px;margin-top:24px}.wahl{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.wahl label{position:relative;margin:0;font-weight:500;font-size:13.5px;text-align:center;line-height:1.2}.wahl input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.wahl span{display:block;background:#fff8ec;border:2px solid transparent;border-radius:10px;padding:8px 0 9px;height:100%}.wahl img{width:54px;height:54px;margin:0 auto 5px}.wahl input:checked+span{border-color:var(--rot);background:#fff}.wahl input:focus-visible+span{outline:3px solid #1b6fd1;outline-offset:2px}
+.sfu{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:end}.sf small{font-size:15px;line-height:1.45}
+@media(max-width:900px){.sfg{grid-template-columns:minmax(0,1fr)}.fensterbild{position:relative;top:0;height:700px}}@media(max-width:520px){.sfu{grid-template-columns:minmax(0,1fr)}.wahl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<section class="band sf" id="sonnenfaenger" aria-labelledby="h-s"><div class="in sfg">
+  <div class="fensterbild" role="img" aria-label="Vorschau deines Sonnenfängers">
+    <div class="schnur"></div><div class="scheibe s1"><img id="sfneben" alt=""></div><div class="schnur k"></div><div class="perle" style="--c:#c8201f"></div>
+    <img id="sfmotiv" alt=""><div class="perle" style="--c:#e8a21c"></div><div class="scheibe s2" id="sfname"></div><div class="perle" style="--c:#c8201f"></div><img id="sfkristall" src="img/kristall.webp" alt="">
+  </div>
+  <div><h2 id="h-s">Bau deinen Sonnenfänger</h2>
+    <p style="margin-top:14px">Motiv aussuchen, kleines Zeichen dazu, Namen eintragen. Fällt Sonne auf den Kristall, tanzen Regenbogen durchs Zimmer.</p>
+    <form id="sfform" novalidate>
+      <fieldset><legend>Hauptmotiv</legend><div class="wahl" id="wh"></div></fieldset>
+      <fieldset><legend>Nebenmotiv</legend><div class="wahl" id="wn"></div></fieldset>
+      <div class="sfu"><div><label for="sfn">Name</label><input type="text" id="sfn" maxlength="14" value="Levi" autocomplete="off"></div><button class="btn">Für 13,50 € in den Korb</button></div>
+      <p class="err" id="sferr" role="alert"></p>
+      <small>21 bis 26 cm hoch, 9 bis 13 cm breit, mit Schnur bis 56 cm. Perlenfarben können abweichen. Dekoration, kein Spielzeug: wegen Kleinteilen und Schnüren außer Reichweite kleiner Kinder aufhängen.</small>
+    </form></div>
+</div></section>
+
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ab>img{width:100%;height:100%;min-height:340px;object-fit:cover;object-position:72% 50%}.ab>div{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.ab ol{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:26px;max-width:520px}.ab li{padding-left:34px;position:relative}.ab li::before{content:"";position:absolute;left:0;top:5px;width:14px;height:14px;border-radius:50%;background:var(--rot)}.ab li:not(:last-child)::after{content:"";position:absolute;left:6px;top:24px;bottom:-28px;width:2px;background:#dcb9ad}.ab li p{margin-top:4px}
+@media(max-width:800px){.ab{grid-template-columns:minmax(0,1fr)}.ab>img{height:340px}}
+</style>
+<section class="ab" id="ablauf" aria-labelledby="h-a"><img src="img/laser.jpg" alt="Lasergravierer graviert ein Holzbrett, davor Schlüsselanhänger und Flaschenöffner" loading="lazy">
+  <div><h2 id="h-a">Von deiner Idee zum fertigen Geschenk</h2><ol>
+    <li><h3>Aussuchen</h3><p>Such dir ein Produkt aus, mit fertigem Motiv oder mit Platz für deine eigenen Worte.</p></li>
+    <li><h3>Text eintragen</h3><p>Deine Angaben stehen im Korb noch einmal zum Prüfen und gehen als Hinweis mit der Bestellung an uns.</p></li>
+    <li><h3>Gravieren und verschicken</h3><p>Lieferung in 2 bis 4 Werktagen nach Zahlungseingang, wenn beim Produkt nichts anderes steht. Sobald dein Paket unterwegs ist, bekommst du eine E-Mail.</p></li></ol></div>
+</section>
+
+<style>
+.fr{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(34px,6vw,90px);border-top:1px solid var(--linie)}details{border-bottom:1px solid #dccabd}summary{cursor:pointer;font:800 19px/1.3 var(--disp);padding:18px 34px 18px 0;position:relative;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:"+";position:absolute;right:4px;top:13px;font-size:26px;color:var(--rot)}details[open] summary::after{content:"–"}details p{padding:0 30px 20px 0}
+.ko{background:var(--buche);border-radius:14px;padding:clamp(24px,3vw,40px);align-self:start}.ko a.gross{display:block;font:800 21px/1.3 var(--disp);margin-top:16px;color:var(--rot2);overflow-wrap:anywhere}.ko .btn{margin-top:24px}
+footer{background:var(--rot);color:#fff}footer .in{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 60px;align-items:center}footer img{width:180px;border-radius:50%}footer ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px 26px;margin:0 0 16px;padding:0}footer ul a{display:inline-block;padding:8px 0}footer p{font-size:15px}
+@media(max-width:860px){.fr .in,.fr{grid-template-columns:minmax(0,1fr)}}@media(max-width:560px){footer .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="fragen" aria-labelledby="h-f"><div class="in fr" style="border:0">
+  <div><h2 id="h-f" style="margin-bottom:22px">Gut zu wissen</h2>
+    <details open><summary>Wohin liefert ihr?</summary><p>Wir verschicken innerhalb Deutschlands.</p></details>
+    <details><summary>Was kostet der Versand?</summary><p>Das hängt von Versandart und Inhalt deiner Bestellung ab. Den genauen Betrag siehst du an der Kasse, bevor du kaufst.</p></details>
+    <details><summary>Kann ich etwas zurückgeben?</summary><p>Du hast 14 Tage ab Erhalt Zeit, eine Rückgabe anzumelden. Einzelne Artikel sind ausgeschlossen, das wird vor dem Kauf angezeigt. Frag bei gravierten Stücken am besten vorher kurz nach.</p></details>
+    <details><summary>Geht auch ein eigenes Motiv?</summary><p>Schreib uns, was du dir vorstellst. Wir sagen dir, ob und wie es sich gravieren lässt.</p></details>
+    <details><summary>Sieht mein Stück genau wie auf dem Foto aus?</summary><p>Holz und Schiefer sind Naturmaterialien. Farbe, Maserung und Kanten sind bei jedem Stück ein wenig anders.</p></details>
+  </div>
+  <aside class="ko"><h3 style="font-size:28px">Noch eine Frage?</h3><p style="margin-top:10px">Melde dich, bevor du bestellst. Gerade bei Sonderwünschen klärt sich vieles schnell.</p>
+    <a class="gross" href="mailto:mb-cards@t-online.de">mb-cards@t-online.de</a><a class="gross" href="tel:+4917661211342" style="margin-top:6px">0176 61211342</a>
+    <a class="btn" href="https://mb-card-craft-studio.myshopify.com/pages/contact">Zum Kontaktformular</a></aside>
+</div></section>
+</main>
+
+<footer class="band" style="padding-block:44px"><div class="in"><img src="img/logo-original.png" alt="MB Card &amp; Craft Studio" width="560" height="560" loading="lazy">
+  <div><ul id="recht"></ul><p>MB Card &amp; Craft Studio, 32657 Lemgo. Kleinunternehmer nach § 19 UStG, es wird keine Umsatzsteuer ausgewiesen. Alle Preise zzgl. Versand.</p></div></div></footer>
+
+<style>
+dialog{border:0;padding:0;color:var(--ink);background:#fff;overscroll-behavior:contain}dialog::backdrop{background:#24060ab8}
+.zu{position:absolute;right:12px;top:12px;width:46px;height:46px;border:0;border-radius:50%;background:#fff;font-size:26px;line-height:1;z-index:3;box-shadow:0 2px 8px #0003}
+#pd{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:16px;overflow:auto}.pdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pdg>img{width:100%;height:100%;max-height:calc(100dvh - 24px);min-height:420px;object-fit:cover;position:sticky;top:0;background:#fff}.pdg>form{padding:34px 32px 32px;display:grid;gap:18px;align-content:start}.pdg h2{font-size:29px;padding-right:40px}.pdg .preis{font:900 27px var(--disp);color:var(--rot)}.pdg ul{margin:0;padding-left:20px;font-size:16px}
+.mg{display:flex;gap:12px;align-items:center}.mg button{width:46px;height:46px;border:1.5px solid #b59d90;border-radius:10px;background:#fff;font-size:22px}.mg output{min-width:26px;text-align:center;font-weight:700}
+#kd{margin:0 0 0 auto;width:min(460px,100vw);max-width:none;height:100dvh;max-height:none}.kg{display:flex;flex-direction:column;height:100%;padding:26px 24px}.kg h2{font-size:30px}#kl{flex:1;overflow:auto;margin:18px 0}.pos{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--linie)}.pos img{width:76px;height:76px;object-fit:cover;border-radius:8px}.pos small{display:block;font-size:14px;line-height:1.4;color:var(--leise);overflow-wrap:anywhere}.pos .mg{gap:6px;margin-top:8px}.pos .mg button{width:44px;height:44px}.weg{border:0;background:none;text-decoration:underline;padding:8px;font-size:15px;min-height:44px}.sum{display:flex;justify-content:space-between;font:900 24px var(--disp);margin-bottom:6px}.kg .btn{width:100%;margin-top:14px}
+#meld{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:10px;padding:14px 20px;font-weight:700;z-index:40;width:max-content;max-width:92vw}#meld:empty{display:none}
+@media(max-width:760px){.pdg{grid-template-columns:minmax(0,1fr)}.pdg>img{position:static;min-height:0;height:260px}.pdg>form{padding:24px 18px}}
+</style>
+<dialog id="pd" aria-labelledby="pt"><button class="zu" type="button" aria-label="Schließen">×</button><div class="pdg" id="pi"></div></dialog>
+<dialog id="kd" aria-labelledby="kt"><button class="zu" type="button" aria-label="Schließen">×</button><div class="kg"><h2 id="kt">Dein Korb</h2><div id="kl"></div><div id="kf"></div></div></dialog>
+<div id="meld" role="status"></div>
+
+<script>
+{
+const SHOP='https://mb-card-craft-studio.myshopify.com';
+const $=i=>document.getElementById(i), eur=n=>n.toFixed(2).replace('.',',')+' €', esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---------- Produkte: Preise und Varianten-IDs aus dem Shopify-Shop ----------
+   v: [ID, Bezeichnung, Bild?, Preis?, ausverkauft?]   f: Felder für die Personalisierung */
+const schrift=['Egal, ihr entscheidet','Tropiland','Arial Black','Bahnschrift Light Condensed','Ink Free','Segoe Script','Astoria','Cherolina','Daily','Samantha','Better Together'];
+const P=[
+{id:'geld',t:'Geldgeschenk-Ständer',k:['geld','name'],b:'geld',breit:1,p:11.9,s:'Scheine rollen, einstecken, fertig. Fünf Anlässe.',d:['Holz, ca. 11 × 9 cm, Höhe je nach Motiv','Gerollte Scheine stecken in den Löchern'],vl:'Anlass',
+ v:[[56279178510665,'Happy Birthday','g-geburtstag'],[56279098032457,'Zur Hochzeit','g-hochzeit'],[56279097999689,'Zum Einzug','g-einzug'],[56279097966921,'Reise','g-reise'],[56279097934153,'Weihnachtsgruß','g-fest']],
+ f:[{n:'Text auf dem Fuß',h:'Leer lassen für den Text vom Foto',m:60},{n:'Anzahl Löcher',h:'Leer lassen wie auf dem Foto',m:12}]},
+{id:'oeffner',t:'Flaschenöffner mit Wunschgravur',k:['name','bier'],b:'oeffner',p:6.9,s:'Name, Datum oder eigener Spruch',d:['Griff aus Holz, Öffner aus Metall','Jede Maserung ist anders'],v:[[55829892235593,'']],
+ f:[{n:'Gravur',r:1,m:60},{n:'Schriftstil',o:['Schreibschrift','Handschrift','Druckschrift']}]},
+{id:'pfote',t:'Schlüsselanhänger rund',k:['name','key'],b:'pfote',p:6.9,s:'Herz, Pfote und ein Name',d:['Holz mit brauner Lederschlaufe','Ring in Antik-Optik'],vl:'Holz',v:[[55722331963721,'Buche'],[55720088830281,'Walnuss']],
+ f:[{n:'Motiv',o:['Herz mit Pfote und Name','1 Blätterkranz mit Namen','2 Lieblingsmensch','3 Ich liebe Dich','4 Gute Fahrt','5 Fahr vorsichtig','6 Zwei Namen','8 Wohnwagen Lieblingsplatz','9 Wohnmobil'],x:'img/pfote.jpg'},{n:'Name',h:'Falls dein Motiv einen Namen hat',m:40},{n:'Schriftart',o:schrift}]},
+{id:'sonne',t:'Sonnenfänger mit Namen',k:['name','fenster'],b:'dino',link:'#sonnenfaenger',p:13.5,s:'13 Motive, 11 Zeichen, selbst zusammengestellt',v:[]},
+{id:'schiefer',t:'Schiefer-Untersetzer, 4er-Set',k:['tisch','name'],b:'schiefer',p:14.9,s:'Vier runde Stücke Naturschiefer, graviert',d:['4 runde Untersetzer aus Naturschiefer','Form, Farbe und Kanten variieren leicht'],vl:'Motiv',v:[[56071494631753,'Familienname'],[56071494533449,'Highlandrind mit Spruch'],[56071494566217,'Cheers'],[56071494598985,'Smiley mit Spruch']],
+ f:[{n:'Familienname',r:1,m:30,nur:56071494631753}]},
+{id:'filz',t:'Schlüsselanhänger aus Filz',k:['name','key'],b:'filz',p:5.9,s:'Acht Farben, auch beidseitig graviert',d:['Weicher Filz mit Metallring','Beidseitig graviert 7,90 €','Praktisch für Ranzen und Kita-Rucksack'],filz:1,vl:'Farbe',
+ v:['Rosa','Lila','Türkis','Rot','Gelb','Grau','Orange','Grün'].map((c,i)=>[55829634515273+32768*i,c]),
+ f:[{n:'Name',r:1,m:24},{n:'Motiv',o:['Ohne Motiv','1 Pfote','2 Katze','3 Hund','4 Pferd','5 Taube','6 Schmetterling','7 Biene','8 Marienkäfer','9 Delfin','10 Schildkröte','11 Herz','12 Zwei Herzen','13 Unendlich mit Herz','14 Stern','15 Mond','16 Sonne','17 Kleeblatt','18 Anker','19 Baum','20 Berge']},{n:'Rückseite (+ 2,00 €)',h:'Zum Beispiel eine Notfallnummer',m:40,rueck:1}]},
+{id:'zange',t:'Grillzange mit Flaschenöffner',k:['bier'],b:'zange',breit:1,p:10.9,s:'Wenden, greifen, Bier aufmachen. Vier Sprüche.',d:['Grillzange und Flaschenöffner in einem','Öffner sitzt am Ende der Zange'],vl:'Schriftzug',v:[[56071527629129,'Grillen – Chillen – Bierchen killen'],[56071527661897,'Ein Mann – ein Grill – ein Bier'],[56071527694665,'Fleisch ist mein Gemüse'],[56071527727433,'Männerwerkzeug',0,0,1]]},
+{id:'spruch',t:'Flaschenöffner mit Spruch',k:['bier'],b:'spruch',p:6.9,s:'Sechs Sprüche für Leute mit Humor',d:['14 × 2,8 cm','Griff aus Holz, Öffner aus Metall'],vl:'Spruch',v:[[56381207183689,'Ich bin nicht käuflich. Aber für ein Bier mach ich alles auf.'],[56381207216457,'Andere haben einen Schlüssel zum Erfolg. Ich hab einen zum Bier.'],[56381207249225,'Keine Angst vor engen Hälsen, festen Deckeln und großen Herausforderungen. Ich hab schon ganz andere Flaschen geknackt.'],[56381207281993,'Nicht die Größe zählt, sondern die Technik.'],[56381207314761,'Klein, aber meiner hat Hebelwirkung.'],[56381207347529,'Andere versprechen dir das Blaue vom Himmel. Ich verspreche dir nur eins: Am Ende zischt es.']]},
+{id:'licht',t:'Sonnenfänger Lichterzauber',k:['fenster'],b:'licht',p:8.9,s:'Holz, Perlen und ein Kristall',d:['Holzmotiv mit Holzperlen und Kristall','Macht bei Sonne Regenbogenlicht'],vl:'Motiv',v:[[56278932750665,'Häuserlandschaft','l-haeuser'],[56278932783433,'Haus','l-haus'],[56278932816201,'Kreis','l-kreis'],[56278932848969,'Floral','l-floral'],[56278932717897,'Stern']]},
+{id:'home',t:'Schlüsselanhänger eckig',k:['name','key'],b:'home',breit:1,p:6.9,s:'„Welcome Home“ oder eines von acht anderen Motiven',d:['Holz mit braunem Lederband','Messingfarbener Schlüsselring'],vl:'Holz',v:[[55722345333065,'Walnuss'],[55722345365833,'Buche']],
+ f:[{n:'Motiv',o:['Welcome Home','1 Wohnmobil','2 Wohnwagen Lieblingsplatz','3 Sportmotorrad mit Name','4 Motorrad','5 Haus Lieblingsort','6 Haus Happy Place','7 Haus Home','8 Haus mit Familienname']},{n:'Name',h:'Vorder- oder Rückseite, wenn du magst',m:40},{n:'Schriftart',o:schrift}]},
+{id:'ahoi',t:'Filz-Tischsets „Glück Ahoi“',k:['tisch'],b:'ahoi',p:12.9,s:'4er-Set, dunkelgrau',d:['4 Tischsets aus Filz','ca. 45 × 30 cm','Schriftzug in Dunkelblau und Weiß'],v:[[55873163362633,'']]},
+{id:'hafen',t:'Filz-Tischsets „Heimat Hafen“',k:['tisch'],b:'hafen',breit:1,p:12.9,s:'4er-Set, hellgrau mit Anker',d:['4 Tischsets aus Filz','ca. 45 × 30 cm','Anker und Schriftzug'],v:[[55873171161417,'']]}
+];
+const K=[['','Alle'],['name','Mit Gravur'],['geld','Geldgeschenke'],['key','Schlüsselanhänger'],['fenster','Fürs Fenster'],['bier','Grill & Bier'],['tisch','Für den Tisch']];
+
+/* ---------- Liste ---------- */
+let kat='';
+const liste=()=>{
+  $('filter').innerHTML=K.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===kat}">${esc(n)}</button>`).join('');
+  $('liste').innerHTML=P.filter(p=>!kat||p.k.includes(kat)).map(p=>`<li class="${p.breit&&!kat?'breit':''}"><button type="button" data-p="${p.id}"><div class="bild"><img src="img/${p.b}.jpg" alt="" loading="lazy"></div><div class="z"><h3>${esc(p.t)}</h3><b>${p.filz?'ab ':''}${eur(p.p)}</b></div><small>${esc(p.s)}</small></button></li>`).join('');
+};
+$('filter').onclick=e=>{const b=e.target.closest('button');if(b){kat=b.dataset.k;liste();$('filter').querySelector(`[data-k="${kat}"]`).focus()}};
+$('liste').onclick=e=>{const b=e.target.closest('button');if(!b)return;const p=P.find(x=>x.id===b.dataset.p);if(p.link)document.querySelector(p.link).scrollIntoView();else auf(p)};
+
+/* ---------- Korb ---------- */
+let korb=[];try{korb=JSON.parse(localStorage.getItem('mbkorb')||'[]')}catch{}
+let mt;const meld=t=>{$('meld').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('meld').textContent='',3200)};
+const hinein=(v,t,info,preis,bild,n=1)=>{const g=korb.find(x=>x.v===v&&x.info===info);if(g)g.n+=n;else korb.push({v,t,info,preis,bild,n});sichern();meld(t+' liegt im Korb')};
+const sichern=()=>{try{localStorage.setItem('mbkorb',JSON.stringify(korb))}catch{}korbzeigen()};
+/* Shopify-Warenkorb-Link: /cart/ID:Menge,ID:Menge?note=…  */
+const kasse=()=>{const m={};korb.forEach(x=>m[x.v]=(m[x.v]||0)+x.n);
+  const note=korb.filter(x=>x.info).map(x=>`${x.n}× ${x.t}: ${x.info}`).join('\n');
+  return `${SHOP}/cart/${Object.entries(m).map(([i,n])=>i+':'+n).join(',')}?${note?'note='+encodeURIComponent(note)+'&':''}storefront=true`};
+const korbzeigen=()=>{
+  $('anz').textContent=korb.reduce((s,x)=>s+x.n,0);
+  $('kl').innerHTML=korb.length?korb.map((x,i)=>`<div class="pos"><img src="img/${esc(x.bild)}" alt=""><div><h3 style="font-size:17px">${esc(x.t)}</h3><small>${esc(x.info||'')}</small><div class="mg"><button type="button" data-i="${i}" data-d="-1" aria-label="Weniger">–</button><output>${x.n}</output><button type="button" data-i="${i}" data-d="1" aria-label="Mehr">+</button><button class="weg" type="button" data-i="${i}" data-d="0" style="width:auto;border:0;font-size:15px">Entfernen</button></div></div><b>${eur(x.n*x.preis)}</b></div>`).join(''):'<p>Noch leer. Such dir etwas Schönes aus.</p>';
+  $('kf').innerHTML=korb.length?`<div class="sum"><span>Summe</span><span>${eur(korb.reduce((s,x)=>s+x.n*x.preis,0))}</span></div><small>Zzgl. Versand, Lieferung nur innerhalb Deutschlands. Deine Gravuren stehen im nächsten Schritt unter „Hinweise“.</small><a class="btn" href="${esc(kasse())}">Weiter zur Kasse</a>`:'';
+};
+$('kl').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;const i=+b.dataset.i,d=+b.dataset.d;if(!d||korb[i].n+d<1)korb.splice(i,1);else korb[i].n+=d;sichern()};
+$('korbauf').onclick=()=>$('kd').showModal();
+for(const d of [$('pd'),$('kd')]){d.querySelector('.zu').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+
+/* ---------- Produktfenster ---------- */
+const auf=p=>{
+  const eins=p.v.length===1;let n=1;
+  $('pi').innerHTML=`<img id="pb" src="img/${p.b}.jpg" alt="${esc(p.t)}"><form id="pf" novalidate><h2 id="pt">${esc(p.t)}</h2><div class="preis" id="pp">${eur(p.p)}</div><ul>${p.d.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  ${eins?'':`<div><label for="pv">${p.vl}</label><select id="pv">${p.v.map((v,i)=>`<option value="${i}" ${v[4]?'disabled':''}>${esc(v[1])}${v[4]?' (gerade ausverkauft)':''}</option>`).join('')}</select></div>`}
+  ${(p.f||[]).map((f,i)=>`<div id="pw${i}"><label for="pf${i}">${esc(f.n)}${f.r?'':f.o?'':' (freiwillig)'}</label>${f.o?`<select id="pf${i}">${f.o.map(o=>`<option>${esc(o)}</option>`).join('')}</select>`:`<input type="text" id="pf${i}" maxlength="${f.m}" placeholder="${esc(f.h||'')}" autocomplete="off">`}</div>`).join('')}
+  <div class="mg"><button type="button" id="pm" aria-label="Weniger">–</button><output id="pn">1</output><button type="button" id="pl" aria-label="Mehr">+</button></div><p class="err" id="pe" role="alert"></p><button class="btn" id="ps">In den Korb</button></form>`;
+  const v=()=>p.v[eins?0:+$('pv').value], ri=(p.f||[]).findIndex(f=>f.rueck), rueck=()=>ri>=0&&$('pf'+ri).value.trim(), preis=()=>p.p+(rueck()?2:0);
+  const neu=()=>{$('pp').textContent=eur(preis()*n);$('pn').textContent=n;const b='img/'+(v()[2]||p.b)+'.jpg';if($('pb').getAttribute('src')!==b)$('pb').src=b;$('pb').style.objectFit=v()[2]?.startsWith('l-')?'contain':'cover';(p.f||[]).forEach((f,i)=>{if(f.nur)$('pw'+i).hidden=v()[0]!==f.nur})};
+  $('pf').oninput=()=>{$('pe').textContent='';neu()};$('pm').onclick=()=>{n=Math.max(1,n-1);neu()};$('pl').onclick=()=>{n++;neu()};
+  $('pf').onsubmit=e=>{e.preventDefault();const info=[];if(v()[1])info.push(p.vl+': '+v()[1]);
+    for(const [i,f] of (p.f||[]).entries()){if($('pw'+i).hidden)continue;const w=$('pf'+i).value.trim();if(f.r&&!w){$('pe').textContent=`Bitte noch ausfüllen: ${f.n}`;$('pf'+i).focus();return}if(w&&!/^(Egal|Ohne)/.test(w))info.push(f.n.replace(/ \(.*/,'')+': '+w)}
+    const id=rueck()?55829664366921+32768*(+$('pv').value):v()[0];
+    hinein(id,p.t,info.join(' · '),preis(),(v()[2]||p.b)+'.jpg',n);$('pd').close()};
+  neu();$('pd').showModal();$('pd').scrollTop=0;
+};
+
+/* ---------- Gravur auf dem Flaschenöffner ---------- */
+const F={Schreibschrift:['Satisfy,cursive',126],Handschrift:['Kalam,cursive',112],Druckschrift:["'Patua One',serif",106]};
+const stil=()=>document.querySelector('[name=stil]:checked').value;
+const gravieren=()=>{const t=$('gravur').value,[fam,max]=F[stil()];for(const g of [$('g1'),$('g2')]){g.textContent=t||'Dein Text';g.style.fontFamily=fam;g.style.fontSize=max+'px'}
+  const w=$('g1').getBBox().width,s=Math.min(max,max*820/Math.max(w,1));for(const g of [$('g1'),$('g2')])g.style.fontSize=s+'px';$('g1').setAttribute('opacity',t?.92:.35)};
+$('heroform').oninput=()=>{gravieren();$('herr').textContent=''};
+$('heroform').onsubmit=e=>{e.preventDefault();const t=$('gravur').value.trim();if(!t){$('herr').textContent='Schreib zuerst deinen Text für die Gravur.';$('gravur').focus();return}hinein(55829892235593,'Flaschenöffner mit Wunschgravur',`Gravur: ${t} · Schriftstil: ${stil()}`,6.9,'oeffner.jpg')};
+
+/* ---------- Sonnenfänger ---------- */
+const H=['Dino','Pirat','Fee','Gans','Schmetterling','Prinzessin','Meerjungfrau','Drache','Astronaut','Stern','Hund','Traktor','Bagger'];
+/* Reihenfolge im Shop, daraus entstehen die Varianten-IDs (alle 143 gegen den Shop geprüft) */
+const HS=['Pirat','Dino','Fee','Traktor','Gans','Schmetterling','Bagger','Prinzessin','Meerjungfrau','Drache','Astronaut','Stern','Hund'];
+const N={'Dinofuß':['dinofuss',516677449,98304,521461577],Piratenschwert:['schwert',516710217,98304,521494345],Sonne:['sonne',462839625,32768,521396041],Stern:['stern',516644681,98304,521428809],Herz:['herz',532012873,32768],Blume:['blume',526802761,32768],Krone:['krone',522379081,98304],Hundepfote:['pfote',522346313,98304],Planet:['planet',531291977,32768],Flamme:['flamme',522411849,98304],Pilone:['pilone',529489737,32768]};
+const sfid=(h,n)=>{const i=HS.indexOf(h),x=N[n];return 55869000000000+(i===12&&x[3]?x[3]:x[1]+x[2]*i)};
+$('wh').innerHTML=H.map((h,i)=>`<label><input type="radio" name="haupt" id="h${i}" value="${h}" ${i?'':'checked'}><span><img src="img/h-${h.toLowerCase()}.png" alt="">${h}</span></label>`).join('');
+$('wn').innerHTML=Object.entries(N).map(([n,x],i)=>`<label><input type="radio" name="neben" id="n${i}" value="${n}" ${i?'':'checked'}><span><img src="img/n-${x[0]}.png" alt="">${n}</span></label>`).join('');
+const w=n=>document.querySelector(`[name=${n}]:checked`).value;
+const haengen=()=>{$('sfmotiv').src=`img/p-${w('haupt').toLowerCase()}.webp`;$('sfneben').src=`img/n-${N[w('neben')][0]}.png`;const t=$('sfn').value.trim()||'Name';$('sfname').textContent=t;$('sfname').style.fontSize=Math.min(30,150/Math.max(t.length,4))+'px'};
+$('sfform').oninput=()=>{haengen();$('sferr').textContent=''};
+$('sfform').onsubmit=e=>{e.preventDefault();const t=$('sfn').value.trim();if(!t){$('sferr').textContent='Welcher Name soll auf den Sonnenfänger?';$('sfn').focus();return}hinein(sfid(w('haupt'),w('neben')),'Sonnenfänger mit Namen',`Hauptmotiv: ${w('haupt')} · Nebenmotiv: ${w('neben')} · Name: ${t}`,13.5,'dino.jpg')};
+
+$('recht').innerHTML=[['Impressum','legal-notice'],['AGB','terms-of-service'],['Rückgabe','refund-policy'],['Versand','shipping-policy'],['Datenschutz','privacy-policy']].map(([t,u])=>`<li><a href="${SHOP}/policies/${u}">${t}</a></li>`).join('');
+
+/* ---------- Start; Eingaben überleben eine neue Version der Seite ---------- */
+const start=d=>{if(d?.f)for(const [i,x] of Object.entries(d.f)){const e=$(i);if(e)e.type==='radio'?e.checked=x:e.value=x}liste();korbzeigen();gravieren();haengen()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({f:Object.fromEntries([...document.querySelectorAll('#heroform input,#sfform input')].map(e=>[e.id,e.type==='radio'?e.checked:e.value]))}));
+hot?.ready?hot.ready(start):start(hot?.data);
+document.fonts?.load('40px Satisfy').then(gravieren);document.fonts?.ready.then(gravieren);
+}
+</script>
+</body>
+</html>
